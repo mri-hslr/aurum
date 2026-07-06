@@ -1,0 +1,238 @@
+.contact {
+  min-height: 100vh;
+  padding: calc(80px + var(--space-5)) 0 var(--space-section);
+  background: var(--bg-dark);
+  color: var(--text-on-dark);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(420px, 0.95fr);
+  gap: var(--space-7);
+  align-items: start;
+}
+
+.intro {
+  padding-top: 0;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: var(--space-6);
+  height: var(--space-6);
+  margin-bottom: var(--space-4);
+  border: 1px solid var(--border-on-dark);
+}
+
+.icon svg {
+  width: var(--space-3);
+  fill: none;
+  stroke: var(--text-on-dark);
+  stroke-width: 1.25;
+}
+
+.intro h1 {
+  margin: var(--space-2) 0 var(--space-4);
+  font-size: var(--text-display);
+  color: var(--text-on-dark);
+}
+
+.copy {
+  max-width: 560px;
+  color: var(--text-secondary);
+  font-size: clamp(var(--text-body), 1.5vw, 20px);
+  line-height: 1.7;
+}
+
+.details {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+  font-size: var(--text-small);
+}
+
+.details a {
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.details a:hover {
+  color: var(--text-accent);
+}
+
+.details span {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--text-secondary);
+}
+
+.location {
+  position: relative;
+  height: 240px;
+  margin-top: var(--space-7);
+  overflow: hidden;
+  border-top: 1px solid var(--border-on-dark);
+  border-bottom: 1px solid var(--border-on-dark);
+}
+
+.mapLines {
+  position: absolute;
+  inset: 0;
+  opacity: .5;
+  background-image: linear-gradient(26deg, transparent 46%, var(--border-on-dark) 47%, transparent 48%), linear-gradient(154deg, transparent 52%, var(--border-on-dark) 53%, transparent 54%);
+  background-size: 96px 64px, 120px 72px;
+}
+
+.pin {
+  position: absolute;
+  left: 65%;
+  top: 46%;
+  width: 1px;
+  height: 64px;
+  background: var(--text-accent);
+}
+
+.pin i {
+  position: absolute;
+  left: -3px;
+  bottom: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-accent);
+}
+
+.location p,
+.location small {
+  position: absolute;
+  left: 0;
+  bottom: var(--space-4);
+}
+
+.location p {
+  font-family: var(--font-display);
+  font-size: var(--text-heading);
+  font-weight: 300;
+}
+
+.location small {
+  bottom: var(--space-2);
+  color: var(--text-secondary);
+  font-size: var(--text-micro);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+
+.formWrap {
+  width: 100%;
+  max-width: 680px;
+  justify-self: end;
+  padding: var(--space-5);
+  background: var(--color-ink);
+  border: 1px solid var(--border-on-dark);
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.2);
+}
+
+.formWrap h2 {
+  margin: var(--space-2) 0 var(--space-4);
+  font-family: var(--font-display);
+  font-size: var(--text-heading);
+  font-weight: 300;
+  letter-spacing: var(--tracking-display);
+}
+
+.form {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.form label {
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--text-micro);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+
+.form input,
+.form select,
+.form textarea {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--border-on-dark);
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  color: var(--text-on-dark);
+  font: var(--text-body)/1.6 var(--font-body);
+  padding: var(--space-1) 0;
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.form select option {
+  background: var(--color-ink);
+  color: var(--text-on-dark);
+}
+
+.form textarea {
+  resize: vertical;
+}
+
+.form input:focus,
+.form select:focus,
+.form textarea:focus {
+  border-color: var(--text-accent);
+}
+
+.form button {
+  justify-self: start;
+  margin-top: var(--space-1);
+}
+
+.status {
+  min-height: 1.6em;
+  color: var(--text-secondary);
+  font-size: var(--text-small);
+}
+
+@media (max-width: 900px) {
+  .contact {
+    padding-top: calc(64px + var(--space-5));
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+    gap: var(--space-7);
+  }
+
+  .intro {
+    padding-top: 0;
+  }
+
+  .formWrap {
+    max-width: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .details {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .details span {
+    display: none;
+  }
+
+  .location {
+    margin-top: var(--space-5);
+  }
+
+  .formWrap {
+    margin-inline: calc(var(--container-padding) * -1);
+    border-inline: 0;
+  }
+}

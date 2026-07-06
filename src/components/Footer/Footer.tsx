@@ -21,13 +21,14 @@ export default function Footer() {
             <a href="#">Necklaces</a>
             <a href="#">Bracelets</a>
             <a href="#">Earrings</a>
+            <a href="/contact">Contact</a>
           </div>
           <div>
             <h4>About</h4>
             <a href="#">Our Story</a>
             <a href="#">Craftsmen</a>
             <a href="#">Sustainability</a>
-            <a href="#">Contact</a>
+            <a href="/contact">Contact</a>
           </div>
           <div>
             <h4>Care</h4>

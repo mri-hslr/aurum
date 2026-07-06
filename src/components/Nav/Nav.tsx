@@ -1,7 +1,11 @@
 import { useEffect, useState } from 'react'
 import styles from './Nav.module.css'
 
-export default function Nav() {
+type NavProps = {
+  contact?: boolean
+}
+
+export default function Nav({ contact = false }: NavProps) {
   const [scrolled, setScrolled] = useState(false)
   const [hidden, setHidden] = useState(false)
 
@@ -38,6 +42,7 @@ export default function Nav() {
           <a href="#">Necklaces</a>
           <a href="#">Bracelets</a>
           <a href="#">Earrings</a>
+          <a href="/contact" aria-current={contact ? 'page' : undefined}>Contact</a>
         </div>
 
         <div className={styles.actions}>

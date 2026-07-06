@@ -70,6 +70,10 @@
     transform: scaleX(1);
 }
 
+.links a[aria-current='page']::after {
+    transform: scaleX(1);
+}
+
 .actions button:hover {
     color: var(--text-accent);
 }
@@ -82,4 +86,14 @@
 
 .hidden {
     transform: translateY(-100%);
+}
+
+@media (max-width: 900px) {
+    .links {
+        display: none;
+    }
+
+    .nav {
+        height: 64px;
+    }
 }

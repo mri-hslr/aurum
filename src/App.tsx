@@ -4,21 +4,30 @@ import CategoryGrid from './components/CategoryGrid/CategoryGrid'
 import ProductShowcase from './components/ProductShowcase/ProductShowcase'
 import Carousel from './components/Carousel/Carousel'
 import Footer from './components/Footer/Footer'
+import Contact from './components/Contact/Contact'
 import { useLenis } from './hooks/useLenis'
 
 function App() {
   // Initialize smooth scrolling for the entire site
   useLenis()
 
+  const isContactPage = window.location.pathname.replace(/\/$/, '') === '/contact'
+
   return (
     <>
-      <Nav />
+      <Nav contact={isContactPage} />
 
       <main>
-        <Hero />
-        <CategoryGrid />
-        <ProductShowcase />
-        <Carousel />
+        {isContactPage ? (
+          <Contact />
+        ) : (
+          <>
+            <Hero />
+            <CategoryGrid />
+            <ProductShowcase />
+            <Carousel />
+          </>
+        )}
       </main>
 
       <Footer />
