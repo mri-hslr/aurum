@@ -6,12 +6,7 @@
     height: 80px;
     z-index: var(--z-nav);
     color: var(--text-on-dark);
-
-    transition:
-        background-color var(--duration-base) var(--ease-in-out),
-        color var(--duration-base) var(--ease-in-out),
-        transform var(--duration-base) var(--ease-in-out),
-        backdrop-filter var(--duration-base) var(--ease-in-out);
+    transition: background-color var(--duration-base) var(--ease-in-out), color var(--duration-base) var(--ease-in-out), transform var(--duration-base) var(--ease-in-out), backdrop-filter var(--duration-base) var(--ease-in-out);
 }
 
 .inner {
@@ -59,10 +54,8 @@
     width: 100%;
     height: 1px;
     background: var(--text-accent);
-
     transform: scaleX(0);
     transform-origin: left;
-
     transition: transform var(--duration-base) var(--ease-luxury);
 }
 
@@ -92,7 +85,6 @@
     .links {
         display: none;
     }
-
     .nav {
         height: 64px;
     }
